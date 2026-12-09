@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="A simple, privacy-friendly study timer with configurable focus check-ins and reminders." />
+  <title>Study Pulse — Focus with gentle check-ins</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Study Pulse home">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>Study Pulse</span>
+      </a>
+      <span class="privacy-note"><span class="privacy-dot"></span> Runs locally in your browser</span>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <p class="eyebrow">A STUDY COMPANION</p>
+      <h1 id="page-title">Make focus feel manageable.</h1>
+      <p class="subtitle">Set a study goal and choose gentle check-ins to help you stay present. No camera, account, or tracking.</p>
+    </section>
+
+    <section class="panel" aria-label="Study timer">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR SESSION</p>
+          <h2 id="status-title">Ready when you are</h2>
+        </div>
+        <span class="status-pill" id="status-pill">Not started</span>
+      </div>
+
+      <div class="timer-wrap" aria-live="off">
+        <div class="timer-ring" id="timer-ring">
+          <div class="timer-content">
+            <span class="timer-label" id="timer-label">FOCUS TIME</span>
+            <span class="time" id="time-display">25:00</span>
+            <span class="timer-subtitle" id="timer-subtitle">A little progress is progress.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label class="setting">
+          <span>Focus session</span>
+          <select id="session-length" aria-label="Focus session length">
+            <option value="25">25 minutes</option>
+            <option value="35">35 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="50">50 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Check-in reminder</span>
+          <select id="checkin-length" aria-label="Check-in reminder interval">
+            <option value="5">Every 5 minutes</option>
+            <option value="10" selected>Every 10 minutes</option>
+            <option value="15">Every 15 minutes</option>
+            <option value="20">Every 20 minutes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="button button-primary" id="start-button" type="button">Start focus</button>
+        <button class="button button-secondary" id="pause-button" type="button" disabled>Pause</button>
+        <button class="button button-quiet" id="reset-button" type="button">Reset</button>
+      </div>
+      <p class="hint" id="status-message" role="status">Choose your timings, then start when you're ready.</p>
+    </section>
+
+    <section class="checkin-card" id="checkin-card" aria-labelledby="checkin-title" hidden>
+      <div class="checkin-icon" aria-hidden="true">✦</div>
+      <div class="checkin-copy">
+        <p class="eyebrow">A QUICK CHECK-IN</p>
+        <h2 id="checkin-title">How is your focus?</h2>
+        <p>Relax your shoulders, look away from the screen for a moment, and notice how you're feeling.</p>
+      </div>
+      <div class="checkin-actions">
+        <button class="button button-primary" id="focused-button" type="button">I'm focused</button>
+        <button class="button button-secondary" id="snooze-button" type="button">Remind me in 5 min</button>
+      </div>
+    </section>
+
+    <section class="lower-grid" aria-label="Study session information">
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">◎</span>
+        <h3>Gentle reminders</h3>
+        <p>Short check-ins help you pause and reset without interrupting your whole session.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">⌁</span>
+        <h3>Privacy first</h3>
+        <p>This prototype does not use your camera, microphone, or personal data.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">↗</span>
+        <h3>Small steps</h3>
+        <p>Start with a manageable session and take a proper break when you finish.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Built as an early-stage student project.</span>
+      <span>Study Pulse · Open source under the MIT License</span>
+    </footer>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
